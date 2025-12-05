@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUNG TÂM Y TẾ KHẨN CẤP HOÀ LẠC</title>
+    
+    <style>
+        /* Màu chủ đạo: Giữ tone Hồng/Vàng để giữ bố cục, nhưng làm ngôn ngữ chuyên nghiệp hơn */
+        :root {
+            --primary-color: #FFC0CB; /* Hồng Baby Pink (Giữ màu Hello Kitty) */
+            --secondary-color: #F9E79F; /* Vàng kem/Vàng chanh nhẹ */
+            --text-color: #333; /* Chữ đen đậm, rõ ràng */
+            --button-hover: #F08080; /* Hồng đậm hơn khi hover */
+            --background-light: #FFFFFF; /* Nền trắng sạch */
+            --accent-color: #FF69B4; /* Hồng Fuchsia/Nhấn mạnh */
+            --red-emergency: #FF4444; /* Đỏ khẩn cấp */
+            --border-radius-large: 15px; /* Giữ bo tròn */
+            --border-radius-small: 8px;
+            --footer-bg: #444; /* Màu nền Footer */
+        }
+
+        /* CƠ BẢN */
+        body {
+            /* FIX FONT: Arial/Sans-serif tiêu chuẩn */
+            font-family: 'Arial', sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-weight: 400; /* Font bình thường */
+            min-height: 100vh; /* Đảm bảo body đủ cao cho footer */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3);
+            flex-shrink: 0;
+        }
+
+        .title-vn {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            text-shadow: none; 
+        }
+
+        .title-en {
+            font-size: 1.1em;
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* CONTAINER CHÍNH */
+        #app-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius-large);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            flex-grow: 1; /* Cho phép container chính chiếm hết không gian còn lại */
+        }
+
+        /* FORM (ĐĂNG NHẬP/ĐĂNG KÝ) */
+        .auth-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 3px dashed var(--primary-color);
+            border-radius: var(--border-radius-large);
+            text-align: center;
+            background-color: #FFF0F5;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+        }
+
+        .auth-form h2 {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-transform: uppercase;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius-small);
+            box-sizing: border-box;
+            font-size: 1.1em;
+            font-family: inherit;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+            padding: 15px 25px;
+            border-radius: var(--border-radius-large);
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 var(--button-hover);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--accent-color);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--button-hover);
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 80vh; 
+        }
+
+        /* MENU BÊN TRÁI (Sidebar) */
+        .sidebar {
+            width: 280px;
+            background-color: var(--secondary-color);
+            padding: 25px 20px;
+            border-right: 3px solid var(--primary-color);
+            border-radius: var(--border-radius-small);
+        }
+
+        .sidebar h3 {
+            color: var(--accent-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .sidebar ul li button {
+            padding: 15px;
+            font-size: 1.1em;
+            border-radius: var(--border-radius-large);
+            font-weight: 600;
+            color: var(--text-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: inherit;
+        }
+
+        .sidebar ul li button:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .sidebar ul li button.active {
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: 700;
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* NỘI DUNG CHÍNH (Content Area) */
+        .content-area {
+            flex-grow: 1;
+            padding: 20px 40px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--primary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* AVATAR */
+        .user-avatar {
+            width: 50px; height: 50px;
+            background-color: var(--accent-color);
+            border: 3px solid var(--secondary-color);
+            color: white;
+            font-size: 1.5em; 
+            border-radius: 50%;
+            box-shadow: 0 0 5px var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+        }
+        
+        /* Form và Input chung cho Dashboard */
+        .sub-content h3 {
+            color: var(--accent-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .sub-content h4 {
+             color: var(--button-hover);
+             font-size: 1.3em;
+             border-left: 5px solid var(--primary-color);
+             padding-left: 10px;
+             margin-bottom: 15px;
+             font-weight: 600;
+        }
+
+        .sub-content input, .sub-content select, .sub-content textarea {
+             padding: 12px;
+             border: 2px solid var(--primary-color);
+             border-radius: var(--border-radius-small);
+             width: 100%;
+             box-sizing: border-box;
+             font-family: inherit; 
+        }
+        
+        .sub-content input:focus, .sub-content select:focus, .sub-content textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        
+        /* Bảng theo dõi bệnh án */
+        .record-table {
+             width: 100%;
+             border-collapse: collapse;
+             margin-top: 20px;
+             font-size: 0.95em;
+        }
+
+        .record-table th, .record-table td {
+            border: 1px solid var(--primary-color) !important;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .record-table th {
+            background-color: var(--button-hover);
+            color: white;
+            font-weight: 700;
+            border: 1px solid var(--accent-color) !important;
+        }
+        
+        .record-table tr:nth-child(even) {
+            background-color: #FFF0F5;
+        }
+        
+        /* Thông báo thành công/cập nhật */
+        .update-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background-color: #E6EE9C;
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+
+        /* HỖ TRỢ KHẨN CẤP */
+        .emergency-support {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--red-emergency); 
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            z-index: 1000;
+            text-shadow: 1px 1px 0px #000;
+        }
+        
+        /* FOOTER MỚI */
+        .footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 25px 0;
+            margin-top: 50px;
+            flex-shrink: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer h4 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-text">
+            <div class="title-vn">TRUNG TÂM Y TẾ KHẨN CẤP HOÀ LẠC - ĐẠI HỌC QUỐC GIA HÀ NỘI</div>
+            <div class="title-en">HOA LAC EMERGENCY MEDICAL CENTER - VNU, HANOI</div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <div class="auth-form" id="auth-form-container">
+             <h2 data-action="toggle-mode" data-mode="login">ĐĂNG NHẬP HỆ THỐNG</h2>
+             <input type="email" id="login-email" placeholder="Email đăng nhập (ví dụ: vana@vnu.edu.vn)" value="vana@vnu.edu.vn" required>
+             <input type="password" id="login-password" placeholder="Mật khẩu (123456)" value="123456" required>
+             <button class="btn" data-action="login">VÀO HỆ THỐNG</button>
+             <p class="switch-link" data-action="switch-mode" data-mode="register" style="color: var(--accent-color); font-weight: 600; cursor: pointer;">Chưa có tài khoản? Đăng ký ngay!</p>
+        </div>
+    </main>
+
+    <div class="emergency-support">
+        🚨 Số điện thoại hỗ trợ khẩn cấp 24/7: **0868.115.115**
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>TRUNG TÂM Y TẾ KHẨN CẤP HOÀ LẠC</h4>
+                <p>📍 **Địa chỉ:** Khu Đô thị Đại học Quốc gia Hà Nội, Thạch Thất, Hà Nội.</p>
+                <p>📧 **Email:** **hotro@ytehoalac.vnu.edu.vn**</p>
+                <p>☎️ **Điện thoại:** 024.3xxxxxxx</p>
+                <p>⏰ **Thời gian làm việc:** 24/7 (Khẩn cấp)</p>
+            </div>
+            <div class="contact-info">
+                <h4>ĐƠN VỊ CHỦ QUẢN</h4>
+                <p>🏫 **Đơn vị:** Đại học Quốc gia Hà Nội (VNU)</p>
+                <p>🌐 **Website VNU:** www.vnu.edu.vn</p>
+                <p>© **Bản quyền:** 2025 - VNU, Khoa Y Dược.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // DỮ LIỆU GIẢ ĐỊNH
+        const FAKE_USER_DATA = {
+            hoTen: "Nguyễn Văn A",
+            maSinhVien: "19021234", // Dùng Mã SV để xác định user
+            email: "vana@vnu.edu.vn",
+            password: "123456", 
+            ngaySinh: "15/05/2004",
+            truong: "Đại học Quốc gia Hà Nội (VNU)",
+            lop: "K68 - Công nghệ Thông tin",
+            diaChi: "Khu tập thể KTX VNU Hòa Lạc",
+            sdt: "0987.654.321",
+            sdtNguoiThan: "0912.345.678",
+            tienSuBenh: "Dị ứng với phấn hoa, Đau dạ dày nhẹ do stress.",
+            quaTrinhTheoDoi: [
+                { ngay: "01/10/2025", trieuChung: "Sốt nhẹ, đau họng.", chanDoan: "Viêm họng cấp.", bacSi: "BS. Trần Thị B" },
+                { ngay: "20/11/2025", trieuChung: "Stress, khó ngủ, lo âu.", chanDoan: "Rối loạn lo âu nhẹ.", bacSi: "Chuyên gia Tâm lý. Lê Văn C" }
+            ]
+        };
+        
+        // MẢNG CHỨA TẤT CẢ DỮ LIỆU USER (Bao gồm cả user mới)
+        const ALL_USER_DATA = [
+            {...FAKE_USER_DATA} 
+        ];
+
+        let CURRENT_USER = null; // User đang đăng nhập
+
+        const appContainer = document.getElementById('app-container');
+        let isLoggedIn = false;
+        let activePage = 'home'; 
+
+        // --- HÀM LẤY NGÀY HIỆN TẠI ---
+        function getCurrentDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+            const year = now.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+
+        // --- CÁC HÀM RENDER FORM VÀ TRANG ---
+
+        function renderLoginRegister(mode = 'login') {
+            let formHTML = '';
+            if (mode === 'login') {
+                formHTML = `
+                    <h2 data-action="toggle-mode" data-mode="login">ĐĂNG NHẬP HỆ THỐNG</h2>
+                    <input type="email" id="login-email" placeholder="Email đăng nhập (ví dụ: vana@vnu.edu.vn)" value="vana@vnu.edu.vn" required>
+                    <input type="password" id="login-password" placeholder="Mật khẩu" value="123456" required>
+                    <button class="btn" data-action="login">VÀO HỆ THỐNG</button>
+                    <p class="switch-link" data-action="switch-mode" data-mode="register" style="color: var(--accent-color); font-weight: 600; cursor: pointer;">Chưa có tài khoản? Đăng ký ngay!</p>
+                `;
+            } else { // mode = 'register'
+                formHTML = `
+                    <h2 data-action="toggle-mode" data-mode="register">ĐĂNG KÝ TÀI KHOẢN</h2>
+                    <input type="text" id="reg-name" placeholder="Họ và Tên (*)" required>
+                    <input type="text" id="reg-msv" placeholder="Mã Sinh viên (*)" required>
+                    <input type="email" id="reg-email" placeholder="Email cá nhân (*)" required>
+                    <input type="password" id="reg-password" placeholder="Mật khẩu (*)" required>
+                    <input type="tel" id="reg-phone" placeholder="Số điện thoại cá nhân" required>
+                    <button class="btn" data-action="register">HOÀN TẤT ĐĂNG KÝ</button>
+                    <p class="switch-link" data-action="switch-mode" data-mode="login" style="color: var(--accent-color); font-weight: 600; cursor: pointer;">Đã có tài khoản? Đăng nhập!</p>
+                `;
+            }
+            appContainer.innerHTML = `<div class="auth-form" id="auth-form-container">${formHTML}</div>`;
+        }
+        
+        function renderDashboard(content, page) {
+             activePage = page; 
+             appContainer.innerHTML = `
+                <div class="dashboard">
+                    <div class="sidebar">
+                        <h3>MENU CHỨC NĂNG</h3>
+                        <ul>
+                            <li><button class="menu-item ${activePage === 'home' ? 'active' : ''}" data-action="navigate" data-page="home">🏠 Trang Chủ</button></li>
+                            <li><button class="menu-item ${activePage === 'hosobenh' ? 'active' : ''}" data-action="navigate" data-page="hosobenh">🩺 Hồ Sơ Bệnh Án</button></li>
+                            <li><button class="menu-item ${activePage === 'tuvantamly' ? 'active' : ''}" data-action="navigate" data-page="tuvantamly">💭 Tư Vấn Tâm Lý</button></li>
+                            <li><button class="menu-item ${activePage === 'hotroonl' ? 'active' : ''}" data-action="navigate" data-page="hotroonl">☎️ Hỗ Trợ Online</button></li>
+                        </ul>
+                    </div>
+                    <div class="content-area">
+                        <div class="top-nav">
+                            <div class="user-info" style="font-weight: 700; color: var(--accent-color);">
+                                <div class="user-avatar">👤</div>
+                                <span>Chào, **${CURRENT_USER.hoTen}**!</span>
+                            </div>
+                            <button class="logout-btn" data-action="logout" style="background-color: var(--button-hover); color: white; border-radius: var(--border-radius-large); font-weight: 600;">Đăng Xuất</button>
+                        </div>
+                        <div class="main-content" id="main-content">
+                            ${content}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomePage() {
+            return `
+                <h2 style="color: var(--accent-color); font-size: 2em; margin-bottom: 30px;">Chào mừng, ${CURRENT_USER.hoTen}.</h2>
+                <p style="font-size: 1.1em;">Trung tâm y tế luôn sẵn sàng hỗ trợ bạn. Hãy chọn chức năng bạn cần:</p>
+                <div class="main-options" style="display: flex; gap: 30px; margin-top: 40px;">
+                    <div class="option-card" data-action="navigate" data-page="hosobenh" style="border: 3px solid var(--primary-color); border-radius: 20px; background-color: #fcfcfc; box-shadow: 0 6px 0 var(--button-hover); padding: 20px; cursor: pointer;">
+                        <h4 style="color: var(--accent-color); font-weight: 800;">📝 Hồ Sơ Bệnh Án</h4>
+                        <p style="color: #666;">Cập nhật thông tin và theo dõi lịch sử khám bệnh.</p>
+                    </div>
+                    <div class="option-card" data-action="navigate" data-page="tuvantamly" style="border: 3px solid var(--primary-color); border-radius: 20px; background-color: #fcfcfc; box-shadow: 0 6px 0 var(--button-hover); padding: 20px; cursor: pointer;">
+                        <h4 style="color: var(--accent-color); font-weight: 800;">☁️ Tư Vấn Tâm Lý</h4>
+                        <p style="color: #666;">Đặt lịch tư vấn với chuyên gia tâm lý.</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderHoSoBenh() {
+            // Sử dụng CURRENT_USER để render thông tin
+            return `
+                <div class="sub-content">
+                    <h3>🩺 HỒ SƠ BỆNH ÁN CÁ NHÂN</h3>
+                    <form id="profile-form">
+                        
+                        <h4 style="color: var(--accent-color);">1. Thông tin Cá nhân</h4>
+                        <div class="form-group"><label>Họ và Tên:</label><input type="text" value="${CURRENT_USER.hoTen || ''}" readonly></div>
+                        <div class="form-group"><label>Mã Sinh viên:</label><input type="text" value="${CURRENT_USER.maSinhVien || 'Chưa cập nhật'}" readonly></div>
+                        <div class="form-group"><label>Email:</label><input type="email" value="${CURRENT_USER.email || 'Chưa cập nhật'}" readonly></div>
+                        <div class="form-group"><label>Ngày sinh:</label><input type="text" value="${CURRENT_USER.ngaySinh || 'Chưa cập nhật'}" readonly></div>
+                        <div class="form-group"><label>Trường / Lớp:</label><input type="text" value="${CURRENT_USER.truong ? CURRENT_USER.truong + ' - ' + CURRENT_USER.lop : 'Chưa cập nhật'}" readonly></div>
+                        
+                        <div class="form-group"><label for="address">🏡 Địa chỉ nhà / KTX (Cập nhật nếu chuyển chỗ):</label><input type="text" id="address" value="${CURRENT_USER.diaChi || ''}"></div>
+                        <div class="form-group"><label for="phone">📱 Số điện thoại cá nhân:</label><input type="tel" id="phone" value="${CURRENT_USER.sdt || ''}"></div>
+                        <div class="form-group"><label for="emergency-phone">🆘 SĐT Người thân khẩn cấp:</label><input type="tel" id="emergency-phone" value="${CURRENT_USER.sdtNguoiThan || ''}"></div>
+                        
+                        <h4 style="color: var(--accent-color); margin-top: 30px;">2. Tiền sử bệnh & Theo dõi</h4>
+                        <div class="form-group">
+                            <label for="history">🏥 Tiền sử bệnh (Cập nhật ngay!):</label>
+                            <textarea id="history" placeholder="Ví dụ: Dị ứng thuốc, bệnh mãn tính..."> ${CURRENT_USER.tienSuBenh || 'Chưa có tiền sử bệnh'}</textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" data-action="update-profile" style="margin-top: 25px;">CẬP NHẬT THÔNG TIN CÁ NHÂN</button>
+                        <p id="update-status" class="update-message" style="display: none;"></p>
+                        
+                    </form>
+                    
+                    <h4 style="color: var(--accent-color); margin-top: 40px;">3. ✍️ Cập nhật Tình hình Bệnh hiện tại</h4>
+                    <div style="border: 2px solid var(--primary-color); padding: 20px; border-radius: var(--border-radius-large); background-color: #FFF0F5; margin-bottom: 30px;">
+                        <div class="form-group">
+                            <label for="current-symptoms">💔 Triệu chứng hiện tại (Mô tả chi tiết):</label>
+                            <textarea id="current-symptoms" placeholder="Bạn đang cảm thấy thế nào? Ví dụ: Đau đầu nhẹ, hơi mệt, đã uống thuốc gì..." style="min-height: 100px;"></textarea>
+                        </div>
+                        <button type="button" class="btn" data-action="add-new-record" style="background-color: #87CEEB; border-color: #4682B4; box-shadow: 0 4px 0 #6495ED;">Gửi Cập Nhật Tình Hình</button>
+                        <p id="record-status" class="update-message" style="display: none;"></p>
+                    </div>
+
+                    <h4 style="color: var(--accent-color); margin-top: 40px;">4. Lịch sử khám/điều trị tại Trung tâm:</h4>
+                    <table class="record-table">
+                        <thead>
+                            <tr>
+                                <th>Ngày</th>
+                                <th>Triệu chứng</th>
+                                <th>Chẩn đoán</th>
+                                <th>Bác sĩ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${CURRENT_USER.quaTrinhTheoDoi.map(record => `
+                                <tr>
+                                    <td>${record.ngay}</td>
+                                    <td>${record.trieuChung}</td>
+                                    <td>${record.chanDoan}</td>
+                                    <td>${record.bacSi}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderTuVanTamLy() {
+            return `
+                 <div class="sub-content">
+                    <h3>💭 ĐẶT LỊCH TƯ VẤN TÂM LÝ</h3>
+                    <p>Cảm xúc của bạn là quan trọng. Hãy đặt lịch ngay để nhận được hỗ trợ kịp thời.</p>
+                    <form>
+                        <h4 style="color: var(--accent-color);">1. Thông tin cá nhân:</h4>
+                        <div class="form-group"><label>Họ và Tên:</label><input type="text" value="${CURRENT_USER.hoTen}" readonly></div>
+                        <div class="form-group"><label>Email liên hệ:</label><input type="email" value="${CURRENT_USER.email || 'Chưa cập nhật'}" readonly></div>
+
+                        <h4 style="color: var(--accent-color); margin-top: 30px;">2. Chi tiết đặt lịch mong muốn:</h4>
+                        <div class="form-group"><label for="psych-date">📅 Ngày Đặt Lịch Ưu tiên (*):</label><input type="date" id="psych-date" required></div>
+                        <div class="form-group">
+                            <label for="psych-time">⏰ Khung giờ Ưu tiên (*):</label>
+                            <select id="psych-time" required>
+                                <option value="">-- Chọn giờ --</option>
+                                <option>09:00 - 10:00</option>
+                                <option>14:00 - 15:00</option>
+                                <option>19:00 - 20:00 (Online)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="psych-reason">Nội dung tư vấn (*):</label>
+                            <textarea id="psych-reason" placeholder="Mô tả tóm tắt vấn đề bạn đang gặp phải..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" data-action="submit-psych-request" style="background-color: #ADD8E6; border-color: #6495ED;">GỬI YÊU CẦU</button>
+                    </form>
+                    <p style="margin-top: 20px; font-style: italic; color: #777;">* Chúng tôi sẽ phản hồi bằng email/SĐT với lịch hẹn tốt nhất cho bạn!</p>
+                </div>
+            `;
+        }
+
+        function renderHoTroOnline() {
+            return `
+                <div class="sub-content">
+                    <h3>☎️ GỬI CÂU HỎI & FAQ</h3>
+                    <p>Đặt câu hỏi và nhận câu trả lời qua email **${CURRENT_USER.email || 'Chưa cập nhật'}** nhanh chóng.</p>
+                    
+                    <h4 style="color: var(--accent-color);">1. Gửi tin nhắn cho chúng tôi:</h4>
+                    <form style="border: 3px dashed var(--primary-color); padding: 25px; border-radius: var(--border-radius-large); background-color: #FFF0F5;">
+                        <div class="form-group">
+                            <label for="support-topic">Chủ đề hỗ trợ (*):</label>
+                            <select id="support-topic" required>
+                                <option value="">-- Chọn chủ đề --</option>
+                                <option>Tư vấn về triệu chứng bệnh lý</option>
+                                <option>Thông tin về dịch vụ y tế</option>
+                                <option>Hỏi đáp về bảo hiểm y tế</option>
+                                <option>Vấn đề khác (Vui lòng nói rõ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="support-question">Nội dung câu hỏi của bạn (*):</label>
+                            <textarea id="support-question" placeholder="Nội dung câu hỏi..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-action="submit-online-support">GỬI CÂU HỎI</button>
+                    </form>
+                    
+                    <h4 style="color: var(--accent-color); margin-top: 40px;">2. CÁC CÂU HỎI THƯỜNG GẶP (FAQ):</h4>
+                    <div class="faq-section">
+                        <details style="margin-bottom: 15px; border: 2px solid var(--primary-color); padding: 15px; border-radius: 10px; background-color: #F8F8FF;">
+                            <summary style="font-weight: bold; cursor: pointer; color: var(--accent-color); font-size: 1.1em;">⭐ Làm thế nào để đặt lịch khám bệnh trực tiếp?</summary>
+                            <p style="margin-left: 15px; padding-top: 10px; font-size: 1em;">Bạn có thể gọi ngay đến hotline **0868.115.115** hoặc gửi yêu cầu qua trang **Hỗ Trợ Online** này.</p>
+                        </details>
+                    </div>
+                </div>
+            `;
+        }
+
+
+        // --- HÀM XỬ LÝ SỰ KIỆN CHÍNH (Event Delegation) ---
+        
+        function handleAppClick(event) {
+            const target = event.target.closest('[data-action]');
+            if (!target) return;
+
+            const action = target.getAttribute('data-action');
+            const mode = target.getAttribute('data-mode');
+
+            if (target.type === 'submit' && target.closest('form')) {
+                event.preventDefault();
+            }
+
+            switch (action) {
+                case 'login':
+                    const email = document.getElementById('login-email')?.value;
+                    const password = document.getElementById('login-password')?.value;
+                    
+                    const user = ALL_USER_DATA.find(u => u.email === email && u.password === password);
+                    
+                    if (user) {
+                        isLoggedIn = true;
+                        CURRENT_USER = user;
+                        renderDashboard(renderHomePage(), 'home'); 
+                    } else {
+                        alert("Sai Email hoặc Mật khẩu! Vui lòng kiểm tra lại hoặc đăng ký tài khoản mới.");
+                    }
+                    break;
+
+                case 'register':
+                    const regName = document.getElementById('reg-name')?.value;
+                    const regMSV = document.getElementById('reg-msv')?.value;
+                    const regEmail = document.getElementById('reg-email')?.value;
+                    const regPassword = document.getElementById('reg-password')?.value;
+                    const regPhone = document.getElementById('reg-phone')?.value;
+
+                    if (!regName || !regMSV || !regEmail || !regPassword || !regPhone) {
+                        alert("Vui lòng điền đầy đủ các trường có dấu (*).");
+                        return;
+                    }
+
+                    // Kiểm tra trùng lặp (Email hoặc Mã SV)
+                    if (ALL_USER_DATA.some(u => u.email === regEmail)) {
+                        alert(`Email '${regEmail}' đã được sử dụng. Vui lòng sử dụng Email khác.`);
+                        return;
+                    }
+                    if (ALL_USER_DATA.some(u => u.maSinhVien === regMSV)) {
+                        alert(`Mã Sinh viên '${regMSV}' đã được đăng ký. Vui lòng kiểm tra lại.`);
+                        return;
+                    }
+
+                    // TẠO USER MỚI
+                    const newUser = {
+                        hoTen: regName,
+                        maSinhVien: regMSV,
+                        email: regEmail,
+                        password: regPassword,
+                        sdt: regPhone,
+                        ngaySinh: "Chưa cập nhật",
+                        truong: "Chưa cập nhật",
+                        lop: "Chưa cập nhật",
+                        diaChi: "Chưa cập nhật",
+                        sdtNguoiThan: "Chưa cập nhật",
+                        tienSuBenh: "Chưa cập nhật",
+                        quaTrinhTheoDoi: [] // Lịch sử trống
+                    };
+                    
+                    ALL_USER_DATA.push(newUser);
+                    
+                    alert(`Đăng ký thành công cho sinh viên ${regName} (${regMSV})! Bạn có thể đăng nhập bằng Email vừa đăng ký.`);
+                    renderLoginRegister('login');
+                    break;
+                
+                case 'switch-mode':
+                    renderLoginRegister(mode);
+                    break;
+
+                case 'logout':
+                    isLoggedIn = false;
+                    CURRENT_USER = null;
+                    renderLoginRegister('login');
+                    break;
+
+                case 'navigate':
+                    if (isLoggedIn) {
+                        handleNavigation(target.getAttribute('data-page'));
+                    }
+                    break;
+                    
+                case 'update-profile':
+                    // Xử lý Cập nhật Hồ sơ (Cập nhật CURRENT_USER và trong ALL_USER_DATA)
+                    const newAddress = document.getElementById('address')?.value;
+                    const newPhone = document.getElementById('phone')?.value;
+                    const newHistory = document.getElementById('history')?.value;
+                    
+                    // Cập nhật CURRENT_USER
+                    CURRENT_USER.diaChi = newAddress;
+                    CURRENT_USER.sdt = newPhone;
+                    CURRENT_USER.tienSuBenh = newHistory;
+                    
+                    // Cập nhật trong mảng ALL_USER_DATA (optional but good practice)
+                    const index = ALL_USER_DATA.findIndex(u => u.email === CURRENT_USER.email);
+                    if (index !== -1) {
+                        ALL_USER_DATA[index] = CURRENT_USER;
+                    }
+                    
+                    const updateStatus = document.getElementById('update-status');
+                    updateStatus.style.display = 'block';
+                    updateStatus.innerHTML = 'Thông tin cá nhân đã được cập nhật thành công.';
+                    
+                    setTimeout(() => {
+                        updateStatus.style.display = 'none';
+                    }, 4000); 
+                    break;
+                
+                case 'add-new-record':
+                    const symptoms = document.getElementById('current-symptoms')?.value;
+                    
+                    if (symptoms && symptoms.trim() !== '') {
+                        const newRecord = {
+                            ngay: getCurrentDate(),
+                            trieuChung: symptoms,
+                            chanDoan: "Đang chờ Bác sĩ kiểm tra", 
+                            bacSi: "Người dùng tự cập nhật",
+                        };
+                        
+                        // Cập nhật CURRENT_USER
+                        CURRENT_USER.quaTrinhTheoDoi.unshift(newRecord);
+                        
+                        // Clear the input field
+                        document.getElementById('current-symptoms').value = '';
+                        
+                        // Show success message
+                        const recordStatus = document.getElementById('record-status');
+                        recordStatus.style.display = 'block';
+                        recordStatus.innerHTML = 'Tình hình của bạn đã được gửi thành công. Bác sĩ sẽ xem xét sớm.';
+                        
+                        // Re-render the dashboard to update the history table
+                        renderDashboard(renderHoSoBenh(), 'hosobenh');
+                    } else {
+                        alert("Vui lòng mô tả triệu chứng hiện tại trước khi gửi!");
+                    }
+                    break;
+                    
+                case 'submit-psych-request':
+                    alert("Yêu cầu đặt lịch đã được gửi! Chúng tôi sẽ phản hồi bằng email xác nhận.");
+                    break;
+                    
+                case 'submit-online-support':
+                    alert("Câu hỏi của bạn đã được nhận. Chúng tôi sẽ trả lời trong vòng 24h bằng email.");
+                    break;
+            }
+        }
+        
+        function handleNavigation(page) {
+            let content;
+            switch (page) {
+                case 'home': content = renderHomePage(); break;
+                case 'hosobenh': content = renderHoSoBenh(); break;
+                case 'tuvantamly': content = renderTuVanTamLy(); break;
+                case 'hotroonl': content = renderHoTroOnline(); break;
+                default: content = '<h2>Trang không tồn tại</h2>';
+            }
+            renderDashboard(content, page);
+        }
+
+        // --- KHỞI CHẠY ỨNG DỤNG ---
+        
+        function initApp() {
+            appContainer.addEventListener('click', handleAppClick);
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
